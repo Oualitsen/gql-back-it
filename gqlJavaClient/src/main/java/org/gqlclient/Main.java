@@ -11,7 +11,6 @@ import org.gqlclient.generated.client.GQClient;
 import org.gqlclient.generated.interfaces.GQClientAdapter;
 import org.gqlclient.generated.interfaces.GQJsonDecoder;
 import org.gqlclient.generated.interfaces.GQJsonEncoder;
-import org.gqlclient.generated.types.GetUserResponse;
 
 public class Main {
 
@@ -62,7 +61,13 @@ public class Main {
 
     client.subscriptions.watchUser(response -> {
 
-      System.out.println("Got response: " + response.toJson());
+      System.out.println("#1 => " + response.toJson());
+
+    });
+    Thread.sleep(10);
+    client.subscriptions.watchUser(response -> {
+
+      System.out.println("#2 => " + response.toJson());
 
     });
 
