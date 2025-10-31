@@ -1,0 +1,13 @@
+name: graphql_client_generator
+description: A tool to generate GraphQL clients.
+version: 0.1.0
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  # Core Dart/Flutter packages (none by default)
+  web_socket_channel: ^3.0.3 
+
+dev_dependencies:
+  lints: ^3.0.0

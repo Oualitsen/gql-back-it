@@ -1,0 +1,38 @@
+
+directive @gqServiceName(name: String) on FIELD_DEFINITION
+directive @gqSkipOnServer(mapTo: String, batch: Boolean) on FIELD_DEFINITION|OBJECT
+directive @gqSkipOnClient on FIELD_DEFINITION|OBJECT
+
+type Car {
+    make: String
+    model: String
+}
+
+type User {
+    id: ID!
+    name: String
+}
+
+
+
+input UserInput {
+    name: String!
+    gender: Gender!
+}
+
+enum Gender {
+    male, female
+}
+
+type Query {
+    getCarsByUserId(userId: String!): [Car!]! @gqServiceName(name: "CarService")
+    getUser: User! @gqServiceName(name: "CarService")
+}
+
+type Mutation {
+    createUser(input: UserInput!): User!
+}
+
+type Subscription {
+    watchUser: User!
+}

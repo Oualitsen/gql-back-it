@@ -1,0 +1,26 @@
+{
+  "schemaPaths": [
+    "C:/Workspace/prj/gql/graphql/*.gql"
+  ],
+    "mode": "client",
+    "identityFields": [
+      "id"
+    ],
+    "typeMappings": {
+      "ID": "String",
+      "String": "String",
+      "Float": "double",
+      "Int": "int",
+      "Long": "int",
+      "Boolean": "bool",
+      "Null": "null"
+    },
+    "outputDir": "lib/generated",
+    "clientConfig": {
+      "generateAllFieldsFragments": true,
+      "nullableFieldsRequired": false,
+      "autoGenerateQueries": true,
+      "defaultAlias": "data",
+      "packageName": "graphql_client_generator"
+    }
+  }

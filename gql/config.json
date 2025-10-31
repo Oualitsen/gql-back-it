@@ -1,0 +1,31 @@
+{
+  "schemaPaths": [
+    "graphql/*.gql"
+  ],
+  "mode": "server",
+  "identityFields": [
+    "id"
+  ],
+  "typeMappings": {
+    "ID": "String",
+    "String": "String",
+    "Float": "Double",
+    "Int": "Integer",
+    "Boolean": "boolean",
+    "Bool": "Boolean",
+    "Null": "null"
+  },
+  "outputDir": "src/main/java/com/gqlexample/gql/generated",
+  "serverConfig": {
+    "spring": {
+      "basePackage": "com.gqlexample.gql.generated",
+      "generateControllers": true,
+      "generateInputs": true,
+      "generateTypes": true,
+      "generateRepositories": true,
+      "generateSchema": true,
+      "schemaTargetPath": "src/main/resources/graphql/schema.txt",
+      "injectDataFetching": true
+    }
+  }
+}
